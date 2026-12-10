@@ -4,6 +4,9 @@
   <img src="https://cosylab.iiitd.edu.in/bittersweet/static/images/overview-image.jpg"/>
 </p>
 
+This fork makes the authors' published taste predictor easier to run and test.
+The models, datasets, and research are from the [original BitterSweet project](https://github.com/cosylabiiit/bittersweet).
+
 ## Abstract
 The dichotomy of sweet and bitter tastes is a salient evolutionary feature of human
 gustatory system with an innate attraction to sweet taste and aversion to bitterness. A better
@@ -36,25 +39,30 @@ The predictor uses Python 2.7, and its saved models use scikit-learn 0.19.1. The
 below is for running `predict.py` on 64-bit Linux with Conda and Git installed.
 
 ```sh
-git clone https://github.com/cosylabiiit/bittersweet.git
+git clone https://github.com/breitbarth/bittersweet.git
 cd bittersweet
 conda env create -f environment.yml
 conda activate bittersweet
-mkdir -p results
 python predict.py examples/test.smi smiles results
 ```
 
-Run the command from the repository root so it can find the trained models.
+To run it from another directory, give the path to `predict.py`, for example
+`python ~/bittersweet/predict.py input.smi smiles results` if you cloned the fork
+in your home directory. Input and output paths are relative to your current
+directory. The predictor creates missing output directories.
 The input is a headerless, comma-separated file with a molecule identifier
 and its Simplified Molecular Input Line Entry System (SMILES) string on each line.
-The predictor currently accepts only
-`smiles` as its format argument. The output directory must already exist.
+The only supported format argument is `smiles`.
 
 In `results/output.csv`, `name` is the input identifier. The `bitter_taste`
 and `sweet_taste` columns contain the two model
 predictions. `bitter_prob` and `sweet_prob` are their respective positive-class
 probabilities. For example, the first molecule in `examples/test.smi`
 is predicted sweet (`sweet_taste=True`) and not bitter (`bitter_taste=False`).
+
+To check your installation, run `python -m unittest discover -s tests -v` from
+the repository root in the activated environment. The tests compare the labels
+and probabilities for all four supplied molecules with the original predictor.
 
 ## Directory Structure
 
